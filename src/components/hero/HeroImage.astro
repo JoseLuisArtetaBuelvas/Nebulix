@@ -19,6 +19,12 @@ const {
 } = Astro.props;
 
 const { slug } = Astro.params;
+const visibleButtons = (hero_buttons || []).filter((b) => {
+  const txt = (b.text || b.label || b.title || "").toString().toLowerCase();
+  if (txt === "docs") return false;
+  if (b.href && b.href.toString().toLowerCase().includes("/docs")) return false;
+  return true;
+});
 ---
 
 <div
@@ -108,9 +114,9 @@ const { slug } = Astro.params;
           )
         }
         {
-          hero_buttons && hero_buttons.length > 0 && (
+          visibleButtons && visibleButtons.length > 0 && (
             <div class="flex flex-wrap gap-4 py-8">
-              {hero_buttons.map((btn) => (
+              {visibleButtons.map((btn) => (
                 <Button {...btn} />
               ))}
             </div>
